@@ -1,0 +1,14 @@
+ - 4 Földesúr and 1 Király starts with 1 city each, location chosen from generated map.
+ - GOAL:
+    - Király want to keep his power until his death (Death counter TBD later)
+    - Földerúrs want to overthrow the Király. (They want individual power, not collaborative)
+ - How to become Király:
+    - Destroy the Király Palotája card, and you will be King
+    - Have significantly higher reputation, and walk into (the tile next to) the Király Palotája.
+    - Bankrupt the Király
+
+ - Turnbased game, player take "ticks" simultaneously.
+ - Each turn consists of:
+    - Resource generaration
+    - Resource Spending
+    - Action
