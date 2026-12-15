@@ -1,0 +1,39 @@
+services:
+  spacetimedb:
+    image: clockworklabs/spacetime:latest
+    container_name: uttsbmkg-spacetimedb
+    command: ["start", "--listen-addr", "0.0.0.0:3000", "--data-dir", "/app", "--non-interactive"]
+    ports:
+      - "3001:3000"
+    volumes:
+      - stdb-data:/app
+    restart: unless-stopped
+
+  module-publisher:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: uttsbmkg-module-publisher
+    depends_on:
+      - spacetimedb
+    environment:
+      SPACETIMEDB_URL: http://spacetimedb:3000
+      SPACETIMEDB_DB: uttsbmkg-tcg
+    restart: "no"
+
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: uttsbmkg-frontend
+    depends_on:
+      spacetimedb:
+        condition: service_started
+      module-publisher:
+        condition: service_completed_successfully
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  stdb-data:

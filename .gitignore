@@ -1,0 +1,8 @@
+# Rust / SpacetimeDB
+server/target/
+
+# Angular / Node
+client/node_modules/
+client/dist/
+client/.angular/
+
